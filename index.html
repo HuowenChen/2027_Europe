@@ -237,6 +237,35 @@
   .wk-free { background:#eaf6ee; color:#0a7a35; } .wk-paid { background:#fdf3dc; color:#8a5a00; } .wk-buy { background:#eef0fb; color:#3b4bb0; } .wk-tix { background:#f3ecf9; color:#6b3fa0; }
   .gofood { margin-top:10px; font:inherit; font-size:12.5px; color:#fff; background:var(--navy); border:0; border-radius:100px; padding:6px 13px; cursor:pointer; }
   .wc-legend { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:11.5px; color:var(--muted); align-items:center; }
+
+  /* v3.16 時刻表 */
+  .tt-note { font-size:12px; color:var(--muted); background:#faf7f2; border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:0 0 10px; line-height:1.55; }
+  .tt-chips { display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .tt-chips::-webkit-scrollbar { display:none; }
+  .tt-chip { flex:none; font:inherit; font-size:12px; line-height:1.25; text-align:center; padding:5px 10px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--navy); cursor:pointer; }
+  .tt-chip b { display:block; font-size:12.5px; }
+  .tt-chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .tt-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:2px 0 8px; }
+  .tt-head .d { font-weight:700; color:var(--navy); font-size:15px; }
+  .tt-head .c { font-size:12px; color:var(--muted); }
+  .tt-board { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .tt-row { border-top:1px solid var(--line); }
+  .tt-row:first-child { border-top:none; }
+  .tt-main { display:grid; grid-template-columns:50px 14px minmax(0,1fr); gap:8px; padding:9px 10px 4px; font-size:13.5px; align-items:start; }
+  .tt-t { font-variant-numeric:tabular-nums; font-weight:700; color:var(--gold); text-align:right; font-size:13px; }
+  .tt-rail { position:relative; align-self:stretch; }
+  .tt-rail:before { content:""; position:absolute; left:6px; top:5px; width:2px; bottom:-14px; background:var(--line); }
+  .tt-rail:after { content:""; position:absolute; left:2px; top:5px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--navy); }
+  .tt-row:last-child .tt-rail:before { display:none; }
+  .tt-name { font:inherit; font-weight:700; color:var(--navy); text-align:left; background:none; border:none; padding:0; cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px; }
+  .tt-name.nomap { cursor:default; text-decoration:none; }
+  .tt-name .pin { font-size:12px; margin-left:3px; }
+  .tt-sub { font-size:11.5px; color:var(--muted); line-height:1.5; margin-top:1px; }
+  .tt-move { padding:0 10px 8px 82px; font-size:11.5px; color:#8a7f70; }
+  .tt-map { padding:0 10px 10px; }
+  .tt-map .gframe { width:100%; border:1px solid var(--line); border-radius:10px; }
+  .tt-open { display:inline-block; margin:6px 0 0; font-size:12.5px; padding:5px 12px; border-radius:999px; background:var(--navy); color:#fff; text-decoration:none; }
+  .tt-row.open .tt-name { color:var(--alert); }
 </style>
 </head>
 <body>
@@ -248,7 +277,7 @@
         <h1>奧捷匈家族旅行</h1>
         <div class="sub">2027 農曆春節 · 16 晚自助行程 · 7 人團</div>
       </div>
-      <div class="ver-badge">v3.15 · 2026/11/09</div>
+      <div class="ver-badge">v3.16 · 2026/11/28</div>
     </div>
   </header>
 
@@ -256,6 +285,7 @@
     <button class="active" data-tab="overview">總覽</button>
     <button data-tab="flight">航班</button>
     <button data-tab="days">逐日行程</button>
+    <button data-tab="timetable">時刻表</button>
     <button data-tab="transport">交通</button>
     <button data-tab="stay">住宿</button>
     <button data-tab="food">餐廳</button>
@@ -644,6 +674,12 @@
     </section>
 
     <!-- TRANSPORT -->
+    <section class="panel" id="timetable">
+      <div class="tt-note">🕘 像火車時刻表一樣，一天一頁：左邊是時間，右邊是景點。<b>點景點名稱</b>會在下方展開 Google 地圖，並可用 Google 地圖 App 開啟導航。時間依布拉格 Excel 與 APP 逐日行程；沒有確定時間的以「上午／下午」等時段表示。</div>
+      <div class="tt-chips" id="ttChips"></div>
+      <div id="ttBody"></div>
+    </section>
+
     <section class="panel" id="transport">
       <div class="card">
         <h2>🚄 城際交通時間</h2>
@@ -1290,7 +1326,7 @@
       </div>
       <div class="footer-note">
         地圖使用真實經緯度，同時標示繁體中文與當地拼寫，需連網才能顯示。<br>
-        版本 v3.15 · 更新日期 2026/11/09（1/30 改為維也納轉車、1/25 與 1/30 車程依車票更正；待辦與取消期限同步已購票券）
+        版本 v3.16 · 更新日期 2026/11/28（新增「時刻表」分頁：逐日時間 × 景點，點景點開 Google 地圖；上一版：1/30 改為維也納轉車、1/25 與 1/30 車程依車票更正；待辦與取消期限同步已購票券）
       </div>
     </section>
 
@@ -1559,10 +1595,66 @@ buttons.forEach(btn => {
     setTimeout(function(){
       if(btn.dataset.tab === 'overview') initOverview();
       if(btn.dataset.tab === 'days') initDayMaps();
+      if(btn.dataset.tab === 'timetable') initTimetable();
     }, 60);
   });
 });
 
+
+// ---- v3.16 時刻表 ----
+const TT = [{"n":1,"d":"1/21（四）","c":"台北出發","r":[["23:35","桃園機場 T1・華航 CI063 起飛","tpe","直飛維也納","✈️ 飛機"]]},{"n":2,"d":"1/22（五）","c":"抵達維也納","r":[["06:50","維也納機場抵達","vie_airport","搭 ÖBB Railjet 至中央車站約 15 分","🚆 Railjet"],["上午","Ottakring Airbnb 放行李","q:Yppenplatz, 1160 Wien, Austria","第 16 區；無電梯，行李需分批搬","🚇 地鐵"],["中午","Brunnenmarkt 市集","q:Brunnenmarkt, 1160 Wien, Austria","週五中午有農夫市集；也可去 Ottakringer 啤酒廠","🚶 步行"],["13:50","美泉宮入口（Grand Tour 14:00–14:15 入場）","schonbrunn","入場時段有約束力，遲到票券失效","🚌 10A 公車約 15–20 分"],["傍晚","超市採買，回公寓休息調時差","",""," "]]},{"n":3,"d":"1/23（六）","c":"維也納","r":[["上午","霍夫堡皇宮（西西博物館）","hofburg","U3 Herrengasse 站下","🚇 U3"],["上午","奧地利國家圖書館（購票）","q:Prunksaal Österreichische Nationalbibliothek, Josefsplatz 1, 1010 Wien, Austria","","🚶 步行"],["上午","Demel 德梅爾咖啡店","q:Demel, Kohlmarkt 14, 1010 Wien, Austria","","🚶 步行"],["下午","格拉本大街（黑死病紀念柱）","graben","經 Kohlmarkt","🚶 步行"],["下午","聖史蒂芬大教堂（購票，可搭北塔電梯）","stephansdom","聖彼得教堂順路","🚶 步行"],["傍晚","環城大道 Ringstraße 散策","q:Ringstraße, 1010 Wien, Austria","沃蒂夫教堂、市政廳、國會、人民公園；藝術史／自然史博物館二選一","🚋 電車／步行"],["19:45","卡爾教堂開放入場（韋瓦第《四季》20:15 開演）","karlskirche","開演後不能進場；教堂內沒有廁所，先在 Wien Museum 或 Resselpark 上好","🚇 U1／U2／U4 Karlsplatz"]]},{"n":4,"d":"1/24（日）","c":"維也納","r":[["上午","美景宮（克林姆《吻》）或 普拉特遊樂園（二選一）","belvedere","","🚋 電車／地鐵"],["下午","百水公寓","q:Hundertwasserhaus, Kegelgasse 36-38, 1030 Wien, Austria","搭路面電車","🚋 電車"],["下午","城市公園（金色小約翰・史特勞斯雕像）","q:Johann-Strauss-Denkmal, Stadtpark, Parkring, 1010 Wien, Austria","","🚶 步行"]]},{"n":5,"d":"1/25（一）","c":"維也納 → 布達佩斯","r":[["10:15","出門前往維也納中央車站","q:Wien Hauptbahnhof, Am Hauptbahnhof 1, 1100 Wien, Austria","10:15 前出門","🚇 地鐵"],["11:40","維也納中央車站 發車（ÖBB RJX 61）","q:Wien Hauptbahnhof, Am Hauptbahnhof 1, 1100 Wien, Austria","已購票","🚆 約 2 小時 55 分"],["14:35","布達佩斯東站 抵達","q:Budapest-Keleti pályaudvar, Kerepesi út 2-4, 1087 Budapest, Hungary","搭 M4 到第 5 區住處","🚇 M4"],["15:00","入住第 5 區 Kecskeméti utca 住處","q:Kecskeméti utca, Budapest 1053, Hungary","需本人到場登記",""],["午後","聖伊什特萬聖殿","q:Szent István-bazilika, Szent István tér 1, 1051 Budapest, Hungary","","🚶 步行"],["傍晚","多瑙河夜景","chainbridge","","🚶 步行"]]},{"n":6,"d":"1/26（二）","c":"布達佩斯・佩斯區","r":[["全天","國會大廈","parliament","","🚶 步行"],["全天","紐約咖啡館","nycafe","","🚇 地鐵／步行"],["全天","廢墟酒吧 Szimpla Kert","szimpla","","🚶 步行"]]},{"n":7,"d":"1/27（三）","c":"布達佩斯・布達區","r":[["全天","漁人堡","fishermans","16 號公車上山","🚌 公車"],["全天","馬加什教堂","matthias","","🚶 步行"],["全天","布達城堡","budacastle","","🚡 纜車／步行"],["全天","塞切尼溫泉","szechenyi","14 歲以下禁止入場（Széchenyi、Rudas）","🚇 地鐵／公車"]]},{"n":8,"d":"1/28（四）","c":"近郊一日遊","r":[["全天","聖安德烈小鎮 Szentendre","szentendre","Batthyány tér 搭 HÉV H5，約 40 分鐘；傍晚回市區","🚆 HÉV H5"]]},{"n":9,"d":"1/29（五）","c":"布達佩斯","r":[["全天","中央市場（採買伴手禮）","greatmarket","","🚶 步行"],["晚上","多瑙河遊船","q:Vigadó tér, 1051 Budapest, Hungary","","🚶 步行"]]},{"n":10,"d":"1/30（六）","c":"布達佩斯 → 薩爾斯堡","r":[["08:30","布達佩斯東站 發車（EC 140）","q:Budapest-Keleti pályaudvar, Kerepesi út 2-4, 1087 Budapest, Hungary","ÖBB 1 等車廂","🚆 約 2 小時 50 分"],["11:20","維也納中央車站 抵達","q:Wien Hauptbahnhof, Am Hauptbahnhof 1, 1100 Wien, Austria","轉車","🚶 站內轉車"],["11:57","維也納中央車站 發車（IC 642）","q:Wien Hauptbahnhof, Am Hauptbahnhof 1, 1100 Wien, Austria","","🚆 約 2 小時 52 分"],["14:49","薩爾斯堡中央車站 抵達","q:Salzburg Hauptbahnhof, Südtiroler Platz 1, 5020 Salzburg, Austria","","🚶 步行"],["15:00","入住 master Mirabell","q:master Mirabell, Rainerstrasse 7, 5020 Salzburg, Austria","確認號 63465403；公寓無電爐",""],["傍晚","糧食胡同 Getreidegasse","getreidegasse","","🚶 步行"]]},{"n":11,"d":"1/31（日）","c":"薩爾斯堡","r":[["全天","薩爾斯堡要塞","hohensalzburg","纜車登上要塞","🚡 纜車"],["全天","莫札特出生地","mozart","","🚶 步行"]]},{"n":12,"d":"2/1（一）","c":"薩爾斯堡 → 哈爾施塔特","r":[["上午","薩爾斯堡出發（旅行社專車）","q:master Mirabell, Rainerstrasse 7, 5020 Salzburg, Austria","典藏／典華專車","🚐 專車"],["午後","哈爾施塔特鹽礦","q:Salzwelten Hallstatt, Salzbergstraße 21, 4830 Hallstatt, Austria","","🚡 纜車／步行"],["傍晚","哈爾施塔特湖畔","hallstatt","","🚶 步行"],["晚上","入住 Pension Bergfried","q:Pension Bergfried, Echerntalweg 3, 4830 Hallstatt, Austria","不含早餐",""]]},{"n":13,"d":"2/2（二）","c":"哈爾施塔特 → 庫倫洛夫","r":[["上午","哈爾施塔特出發（旅行社專車）","q:Pension Bergfried, Echerntalweg 3, 4830 Hallstatt, Austria","約 3 小時","🚐 專車"],["午後","Castle View Apartments 放行李","q:Castle View Apartments, Šatlavská 140, 381 01 Český Krumlov, Czechia","不含早餐","🚶 步行"],["午後","庫倫洛夫紅瓦白牆老城散步","krumlov","","🚶 步行"]]},{"n":14,"d":"2/3（三）","c":"庫倫洛夫 → 布拉格","r":[["上午","庫倫洛夫城堡區","q:Zámek Český Krumlov, Zámek 59, 381 01 Český Krumlov, Czechia","最後一個上午在 CK","🚶 步行"],["中午","旅行社專車 庫倫洛夫 → 布拉格","q:Castle View Apartments, Šatlavská 140, 381 01 Český Krumlov, Czechia","約 2.5–3 小時，含途中休息","🚐 典藏包車"],["15:00","入住 Airbnb（Lucemburská 1496/8）","q:Lucemburská 1496/8, 130 00 Praha 3-Vinohrady, Czechia","訂位代號 HMCYFQX4B8；餐廳分頁預估專車約 16:00 到","🚇 地鐵 A 線"],["晚上","附近晚餐、超市補給；夜遊查理大橋","charlesbridge","建議白天、夜晚各走一次","🚇 地鐵 A 線"]]},{"n":15,"d":"2/4（四）","c":"布拉格・老城區","r":[["09:00","老城廣場、天文鐘","oldtown","看整點報時表演","🚇 地鐵 A 線 Jiřího z Poděbrad → Staroměstská"],["09:30","泰恩教堂、聖尼古拉教堂","tyn","外觀及內部","🚶 步行"],["10:00","猶太區 Josefov（猶太博物館綜合票）","josefov","完整參觀約 2–3 小時；團體票只限購票當天有效，當天線上購票","🚶 步行"],["12:30","午餐（Krčma／Restaurace Mincovna）","q:Restaurace Mincovna, Staroměstské nám. 930/7, 110 00 Praha 1, Czechia","Mincovna 需一個月前預約","🚶 步行"],["14:00","克萊門特學院（巴洛克圖書館＋天文塔）","klementinum","導覽約 45 分鐘、每場 25 人；選英文場（約 1/18 開賣）","🚶 步行"],["15:00","查理大橋","charlesbridge","欣賞伏爾塔瓦河","🚶 步行"],["16:30","康帕島看日落","kampa","冬季日落約 16:45","🚶 步行"],["選配","老城市政廳塔","q:Staroměstská radnice, Staroměstské nám. 1, 110 00 Praha 1, Czechia","開放後第一小時半價；電梯另付 100 CZK","🚶 步行"]]},{"n":16,"d":"2/5（五）除夕","c":"布拉格・城堡區","r":[["08:30","搭電車 22 號上山","strahov","從高處往下走，省體力","🚋 電車 22"],["09:00","斯特拉霍夫修道院圖書館","strahov","一般票只能在大廳入口觀看；約 40 分鐘","🚶 步行"],["10:15","布拉格城堡（Basic Tour）","praguecastle","冬季室內 09:00–16:00，重要景點排上午","🚶 步行"],["10:30","聖維特大教堂","stvitus","先看大教堂再看其他建築","🚶 步行"],["11:30","舊皇宮、聖喬治教堂","oldpalace","室內參觀","🚶 步行"],["12:30","黃金巷（22 號卡夫卡故居）","goldenlane","","🚶 步行"],["13:30","午餐（Lobkowicz Palace 或 Pork's）","q:Pork's, Mostecká 47/16, 118 00 Praha 1, Czechia","Pork's 需一個月前預約（1/5）","🚶 步行"],["14:30","藍儂牆、康帕島","lennonwall","輕鬆散步","🚶 步行"],["16:00","查理大橋","charlesbridge","傍晚拍照","🚶 步行"],["晚上","除夕年夜飯（待確認：Kampa Park 或中式／自備年菜）","q:Kampa Park Restaurant, Na Kampě 8b, 118 00 Praha 1, Czechia","7 人同桌、河景座需先訂位","🚶／🚋 步行或電車"]]},{"n":17,"d":"2/6（六）初一","c":"布拉格深度體驗","r":[["09:30","高堡 Vyšehrad","vysehrad","城牆、墓園、教堂，俯瞰市景","🚇 地鐵 C 線 Vyšehrad"],["11:30","伏爾塔瓦河岸散步","naplavka","沿河往北走","🚶 步行"],["12:15","Náplavka 河岸市集","naplavka","週六限定，可順便吃午餐","🚶 步行"],["13:30","跳舞的房子","dancinghouse","拍照","🚶 步行"],["14:30","瓦茨拉夫廣場","wenceslas","新城區散步、購物、伴手禮","🚋 電車／步行"],["15:00","國家博物館","natmuseum","建議入內參觀，票價依展覽","🚶 步行"],["16:30","卡夫卡旋轉頭像","kafkahead","Quadrio 購物中心旁，拍照","🚶 步行"]]},{"n":18,"d":"2/7（日）","c":"布拉格離境","r":[["06:45","出門前往機場","q:Lucemburská 1496/8, 130 00 Praha 3-Vinohrady, Czechia","建議提前 3 小時；7–8 人小巴待訂","🚐 小巴／計程車"],["07:30","布拉格機場 T1 辦理退稅","prg_airport","","✈️"],["10:30","華航 CI068 起飛","prg_airport","2/8 05:25 抵達台北","✈️ 飛機"]]}];
+function ttQ(ref){ if(!ref) return ""; if(ref.indexOf("q:")===0) return ref.slice(2); return PLACES[ref] ? gq(ref) : ""; }
+function ttUrl(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+function ttShow(n){
+  const d = TT.filter(x=>x.n===n)[0]; if(!d) return;
+  document.querySelectorAll("#ttChips .tt-chip").forEach(c=>c.classList.toggle("on", +c.dataset.n===n));
+  const body = document.getElementById("ttBody"); body.innerHTML = "";
+  const h = document.createElement("div"); h.className = "tt-head";
+  h.innerHTML = '<span class="d">Day '+d.n+'・'+d.d.replace(/</g,"&lt;")+'</span><span class="c">'+d.c+'</span>';
+  body.appendChild(h);
+  const board = document.createElement("div"); board.className = "tt-board"; body.appendChild(board);
+  d.r.forEach(function(r){
+    const q = ttQ(r[2]);
+    const row = document.createElement("div"); row.className = "tt-row";
+    const main = document.createElement("div"); main.className = "tt-main";
+    const t = document.createElement("div"); t.className = "tt-t"; t.textContent = r[0];
+    const rail = document.createElement("div"); rail.className = "tt-rail";
+    const info = document.createElement("div");
+    const nm = document.createElement(q ? "button" : "div");
+    nm.className = "tt-name" + (q ? "" : " nomap"); nm.textContent = r[1];
+    if(q){ nm.type = "button"; const pin = document.createElement("span"); pin.className = "pin"; pin.textContent = "📍"; nm.appendChild(pin); }
+    info.appendChild(nm);
+    if(r[3]){ const s = document.createElement("div"); s.className = "tt-sub"; s.textContent = r[3]; info.appendChild(s); }
+    main.appendChild(t); main.appendChild(rail); main.appendChild(info); row.appendChild(main);
+    if(r[4] && r[4].trim()){ const mv = document.createElement("div"); mv.className = "tt-move"; mv.textContent = "↳ " + r[4]; row.appendChild(mv); }
+    if(q){
+      nm.addEventListener("click", function(){
+        const was = row.classList.contains("open");
+        board.querySelectorAll(".tt-row.open").forEach(function(x){ x.classList.remove("open"); const m = x.querySelector(".tt-map"); if(m) m.remove(); });
+        if(was) return;
+        row.classList.add("open");
+        const box = document.createElement("div"); box.className = "tt-map";
+        box.appendChild(gFrame(gEmbedQ(q, 16), 260));
+        const a = document.createElement("a"); a.className = "tt-open"; a.target = "_blank"; a.rel = "noopener"; a.href = ttUrl(q); a.textContent = "📱 用 Google 地圖 App 開啟";
+        box.appendChild(a); row.appendChild(box);
+      });
+    }
+    board.appendChild(row);
+  });
+}
+function initTimetable(){
+  const chips = document.getElementById("ttChips"); if(!chips || chips.children.length) return;
+  TT.forEach(function(d){
+    const b = document.createElement("button"); b.type = "button"; b.className = "tt-chip"; b.dataset.n = d.n;
+    b.innerHTML = '<b>D'+d.n+'</b>'+d.d.split("（")[0];
+    b.addEventListener("click", function(){ ttShow(d.n); });
+    chips.appendChild(b);
+  });
+  const start = Date.UTC(2027,0,21), now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  let n = Math.round((today - start)/86400000) + 1; if(n < 1 || n > 18) n = 1;
+  ttShow(n);
+  const on = chips.querySelector(".on"); if(on && on.scrollIntoView) on.scrollIntoView({inline:"center", block:"nearest"});
+}
 
 // ---- v3.4: food sub-tabs & jump from day cards ----
 function showCity(city){
