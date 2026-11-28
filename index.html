@@ -278,7 +278,7 @@
         <h1>奧捷匈家族旅行</h1>
         <div class="sub">2027 農曆春節 · 16 晚自助行程 · 7 人團</div>
       </div>
-      <div class="ver-badge">v3.17 · 2026/11/28</div>
+      <div class="ver-badge">v3.18 · 2026/11/28</div>
     </div>
   </header>
 
@@ -414,7 +414,7 @@
 
       <div class="day-card">
         <div class="day-head"><span class="d">Day 2・1/22（五）</span><span class="city">抵達維也納</span></div>
-        <div class="daymap" data-stops="vie_airport,schonbrunn" data-mode="local"></div>
+        <div class="daymap" data-stops="vie_airport,schonbrunn" data-mode="rail"></div>
         <div class="day-body">
           <div class="seg"><span class="seg-label">交通</span>06:50 抵達維也納，搭 ÖBB Railjet 至中央車站（約15分），再轉地鐵至第16區</div>
           <div class="seg"><span class="seg-label">住宿</span>✅ Airbnb 9396589 · 第16區 Ottakring（可免費取消至 12/23）· 無電梯，抵達日行李需分批搬</div>
@@ -662,7 +662,7 @@
 
       <div class="day-card">
         <div class="day-head"><span class="d">Day 18・2/7（日）</span><span class="city">布拉格離境</span></div>
-        <div class="daymap" data-stops="prague,prg_airport" data-mode="local"></div>
+        <div class="daymap" data-stops="prague,prg_airport" data-mode="bus"></div>
         <div class="day-body">
           <div class="seg"><span class="seg-label">上午</span>辦理退稅</div>
           <div class="seg"><span class="seg-label">交通</span>華航 CI068　10:30 布拉格(T1)起飛，2/8 05:25 抵達台北</div>
@@ -1327,7 +1327,7 @@
       </div>
       <div class="footer-note">
         地圖使用真實經緯度，同時標示繁體中文與當地拼寫，需連網才能顯示。<br>
-        版本 v3.17 · 更新日期 2026/11/28（時刻表每一站標出時間，未確定者標「約」；v3.16 新增「時刻表」分頁：逐日時間 × 景點，點景點開 Google 地圖；上一版：1/30 改為維也納轉車、1/25 與 1/30 車程依車票更正；待辦與取消期限同步已購票券）
+        版本 v3.18 · 更新日期 2026/11/28（地圖：機場來回路線改為大眾運輸／開車（原為步行）；所有景點改用「正式名稱＋完整地址」查詢，嵌入地圖與 Google 地圖 App 連結一致；上一版：時刻表每一站標出時間，未確定者標「約」；v3.16 新增「時刻表」分頁：逐日時間 × 景點，點景點開 Google 地圖；上一版：1/30 改為維也納轉車、1/25 與 1/30 車程依車票更正；待辦與取消期限同步已購票券）
       </div>
     </section>
 
@@ -1345,49 +1345,49 @@ const PLACES = {
   krumlov: {n:"庫倫洛夫", l:"Český Krumlov", c:"Czechia", ll:[48.8127, 14.3175]},
   prague: {n:"布拉格", l:"Praha", c:"Praha", ll:[50.0755, 14.4378]},
   // airports
-  tpe: {n:"桃園機場", l:"Taoyuan", c:"Taiwan", ll:[25.0777, 121.2328]},
-  vie_airport: {n:"維也納機場", l:"Flughafen Wien", c:"Wien", ll:[48.1103, 16.5697]},
-  prg_airport: {n:"布拉格機場", l:"Letiště Praha", c:"Praha", ll:[50.1008, 14.2600]},
+  tpe: {n:"桃園機場", l:"Taoyuan", c:"Taiwan", q:"Taoyuan International Airport Terminal 1, Dayuan District, Taoyuan City, Taiwan", ll:[25.0777, 121.2328]},
+  vie_airport: {n:"維也納機場", l:"Flughafen Wien", c:"Wien", q:"Flughafen Wien-Schwechat, 1300 Flughafen Wien, Austria", ll:[48.1103, 16.5697]},
+  prg_airport: {n:"布拉格機場", l:"Letiště Praha", c:"Praha", q:"Letiště Václava Havla Praha Terminál 1, Aviatická 1017/2, 160 08 Praha 6, Czechia", ll:[50.1008, 14.2600]},
   // Vienna sights
-  hofburg: {n:"霍夫堡皇宮", l:"Hofburg", c:"Wien", ll:[48.2065, 16.3656]},
-  graben: {n:"格拉本大街", l:"Graben", c:"Wien", ll:[48.2089, 16.3700]},
-  schonbrunn: {n:"美泉宮", l:"Schönbrunn", c:"Wien", ll:[48.1845, 16.3122]},
-  belvedere: {n:"美景宮", l:"Belvedere", c:"Wien", ll:[48.1915, 16.3809]},
-  stephansdom: {n:"聖史蒂芬大教堂", l:"Stephansdom", c:"Wien", ll:[48.2085, 16.3731]},
-  musikverein: {n:"金色大廳", l:"Musikverein", c:"Wien", ll:[48.2005, 16.3727]},
-  sacher: {n:"薩赫咖啡館", l:"Café Sacher", c:"Wien", ll:[48.2036, 16.3695]},
-  karlskirche: {n:"卡爾教堂", l:"Karlskirche", c:"Wien", ll:[48.1982, 16.3719]},
+  hofburg: {n:"霍夫堡皇宮", l:"Hofburg", c:"Wien", q:"Hofburg Wien, Michaelerkuppel, Michaelerplatz 1, 1010 Wien, Austria", ll:[48.2065, 16.3656]},
+  graben: {n:"格拉本大街", l:"Graben", c:"Wien", q:"Graben, 1010 Wien, Austria", ll:[48.2089, 16.3700]},
+  schonbrunn: {n:"美泉宮", l:"Schönbrunn", c:"Wien", q:"Schloss Schönbrunn, Schönbrunner Schloßstraße 47, 1130 Wien, Austria", ll:[48.1845, 16.3122]},
+  belvedere: {n:"美景宮", l:"Belvedere", c:"Wien", q:"Oberes Belvedere, Prinz-Eugen-Straße 27, 1030 Wien, Austria", ll:[48.1915, 16.3809]},
+  stephansdom: {n:"聖史蒂芬大教堂", l:"Stephansdom", c:"Wien", q:"Stephansdom, Stephansplatz 3, 1010 Wien, Austria", ll:[48.2085, 16.3731]},
+  musikverein: {n:"金色大廳", l:"Musikverein", c:"Wien", q:"Musikverein Wien, Musikvereinsplatz 1, 1010 Wien, Austria", ll:[48.2005, 16.3727]},
+  sacher: {n:"薩赫咖啡館", l:"Café Sacher", c:"Wien", q:"Café Sacher Wien, Philharmonikerstraße 4, 1010 Wien, Austria", ll:[48.2036, 16.3695]},
+  karlskirche: {n:"卡爾教堂", l:"Karlskirche", c:"Wien", q:"Karlskirche, Karlsplatz 10, 1040 Wien, Austria", ll:[48.1982, 16.3719]},
   // Budapest sights
-  parliament: {n:"國會大廈", l:"Országház", c:"Budapest", ll:[47.5072, 19.0456]},
-  nycafe: {n:"紐約咖啡館", l:"New York Café", c:"Budapest", ll:[47.4967, 19.0704]},
-  szimpla: {n:"廢墟酒吧", l:"Szimpla Kert", c:"Budapest", ll:[47.4966, 19.0631]},
-  fishermans: {n:"漁人堡", l:"Halászbástya", c:"Budapest", ll:[47.5021, 19.0347]},
-  matthias: {n:"馬加什教堂", l:"Mátyás-templom", c:"Budapest", ll:[47.5020, 19.0339]},
-  budacastle: {n:"布達城堡", l:"Budavári Palota", c:"Budapest", ll:[47.4960, 19.0396]},
-  szechenyi: {n:"塞切尼溫泉", l:"Széchenyi Fürdő", c:"Budapest", ll:[47.5187, 19.0819]},
-  greatmarket: {n:"中央市場", l:"Nagyvásárcsarnok", c:"Budapest", ll:[47.4874, 19.0587]},
-  chainbridge: {n:"鏈橋", l:"Széchenyi lánchíd", c:"Budapest", ll:[47.4986, 19.0435]},
-  szentendre: {n:"聖安德烈小鎮", l:"Szentendre", c:"Hungary", ll:[47.6695, 19.0776]},
+  parliament: {n:"國會大廈", l:"Országház", c:"Budapest", q:"Országház, Kossuth Lajos tér 1-3, 1055 Budapest, Hungary", ll:[47.5072, 19.0456]},
+  nycafe: {n:"紐約咖啡館", l:"New York Café", c:"Budapest", q:"New York Café, Erzsébet krt. 9-11, 1073 Budapest, Hungary", ll:[47.4967, 19.0704]},
+  szimpla: {n:"廢墟酒吧", l:"Szimpla Kert", c:"Budapest", q:"Szimpla Kert, Kazinczy u. 14, 1075 Budapest, Hungary", ll:[47.4966, 19.0631]},
+  fishermans: {n:"漁人堡", l:"Halászbástya", c:"Budapest", q:"Halászbástya, Szentháromság tér, 1014 Budapest, Hungary", ll:[47.5021, 19.0347]},
+  matthias: {n:"馬加什教堂", l:"Mátyás-templom", c:"Budapest", q:"Mátyás-templom, Szentháromság tér 2, 1014 Budapest, Hungary", ll:[47.5020, 19.0339]},
+  budacastle: {n:"布達城堡", l:"Budavári Palota", c:"Budapest", q:"Budavári Palota, Szent György tér 2, 1014 Budapest, Hungary", ll:[47.4960, 19.0396]},
+  szechenyi: {n:"塞切尼溫泉", l:"Széchenyi Fürdő", c:"Budapest", q:"Széchenyi Gyógyfürdő, Állatkerti krt. 9-11, 1146 Budapest, Hungary", ll:[47.5187, 19.0819]},
+  greatmarket: {n:"中央市場", l:"Nagyvásárcsarnok", c:"Budapest", q:"Nagyvásárcsarnok, Vámház krt. 1-3, 1093 Budapest, Hungary", ll:[47.4874, 19.0587]},
+  chainbridge: {n:"鏈橋", l:"Széchenyi lánchíd", c:"Budapest", q:"Széchenyi lánchíd, 1051 Budapest, Hungary", ll:[47.4986, 19.0435]},
+  szentendre: {n:"聖安德烈小鎮", l:"Szentendre", c:"Hungary", q:"Szentendre, Fő tér, 2000 Szentendre, Hungary", ll:[47.6695, 19.0776]},
   // Salzburg sights
-  hohensalzburg: {n:"薩爾斯堡要塞", l:"Festung Hohensalzburg", c:"Salzburg", ll:[47.7950, 13.0468]},
-  mozart: {n:"莫札特出生地", l:"Mozarts Geburtshaus", c:"Salzburg", ll:[47.8000, 13.0435]},
-  getreidegasse: {n:"糧食胡同", l:"Getreidegasse", c:"Salzburg", ll:[47.8003, 13.0440]},
+  hohensalzburg: {n:"薩爾斯堡要塞", l:"Festung Hohensalzburg", c:"Salzburg", q:"Festung Hohensalzburg, Mönchsberg 34, 5020 Salzburg, Austria", ll:[47.7950, 13.0468]},
+  mozart: {n:"莫札特出生地", l:"Mozarts Geburtshaus", c:"Salzburg", q:"Mozarts Geburtshaus, Getreidegasse 9, 5020 Salzburg, Austria", ll:[47.8000, 13.0435]},
+  getreidegasse: {n:"糧食胡同", l:"Getreidegasse", c:"Salzburg", q:"Getreidegasse, 5020 Salzburg, Austria", ll:[47.8003, 13.0440]},
   // Prague sights
-  oldtown: {n:"老城廣場天文鐘", l:"Staroměstské náměstí", c:"Praha", ll:[50.0870, 14.4207]},
-  charlesbridge: {n:"查理大橋", l:"Karlův most", c:"Praha", ll:[50.0865, 14.4114]},
-  powdertower: {n:"火藥塔", l:"Prašná brána", c:"Praha", ll:[50.0872, 14.4278]},
-  praguecastle: {n:"布拉格城堡", l:"Pražský hrad", c:"Praha", ll:[50.0910, 14.4016]},
-  stvitus: {n:"聖維特大教堂", l:"Katedrála sv. Víta", c:"Praha", ll:[50.0909, 14.4006]},
-  goldenlane: {n:"黃金巷", l:"Zlatá ulička", c:"Praha", ll:[50.0918, 14.4041]},
+  oldtown: {n:"老城廣場天文鐘", l:"Staroměstské náměstí", c:"Praha", q:"Pražský orloj, Staroměstské nám. 1, 110 00 Praha 1, Czechia", ll:[50.0870, 14.4207]},
+  charlesbridge: {n:"查理大橋", l:"Karlův most", c:"Praha", q:"Karlův most, 110 00 Praha 1, Czechia", ll:[50.0865, 14.4114]},
+  powdertower: {n:"火藥塔", l:"Prašná brána", c:"Praha", q:"Prašná brána, Náměstí Republiky 5, 110 00 Praha 1, Czechia", ll:[50.0872, 14.4278]},
+  praguecastle: {n:"布拉格城堡", l:"Pražský hrad", c:"Praha", q:"Pražský hrad, 119 08 Praha 1, Czechia", ll:[50.0910, 14.4016]},
+  stvitus: {n:"聖維特大教堂", l:"Katedrála sv. Víta", c:"Praha", q:"Katedrála svatého Víta, III. nádvoří 2, 119 01 Praha 1, Czechia", ll:[50.0909, 14.4006]},
+  goldenlane: {n:"黃金巷", l:"Zlatá ulička", c:"Praha", q:"Zlatá ulička, Pražský hrad, 119 00 Praha 1, Czechia", ll:[50.0918, 14.4041]},
   vysehrad: {n:"高堡區", l:"Vyšehrad", c:"Praha", q:"Bazilika sv. Petra a Pavla, K Rotundě 10, 128 00 Praha 2", ll:[50.0641, 14.4180]},
   dancinghouse: {n:"跳舞的房子", l:"Tančící dům", c:"Praha", q:"Tančící dům, Jiráskovo náměstí 1981/6, 120 00 Praha 2", ll:[50.0755, 14.4142]},
-  tyn: {n:"泰恩教堂", l:"Týnský chrám", c:"Praha", ll:[50.0877, 14.4227]},
-  josefov: {n:"猶太區", l:"Pinkasova synagoga", c:"Praha", ll:[50.0889, 14.4176]},
-  klementinum: {n:"克萊門特學院", l:"Klementinum", c:"Praha", ll:[50.0865, 14.4157]},
-  kampa: {n:"康帕島", l:"Kampa Island", c:"Praha", ll:[50.0847, 14.4078]},
-  strahov: {n:"斯特拉霍夫修道院", l:"Strahovský klášter", c:"Praha", ll:[50.0861, 14.3893]},
-  oldpalace: {n:"舊皇宮", l:"Starý královský palác", c:"Praha", ll:[50.0905, 14.4017]},
-  lennonwall: {n:"藍儂牆", l:"Lennonova zeď", c:"Praha", ll:[50.0862, 14.4067]},
+  tyn: {n:"泰恩教堂", l:"Týnský chrám", c:"Praha", q:"Týnský chrám, Staroměstské nám., 110 00 Praha 1, Czechia", ll:[50.0877, 14.4227]},
+  josefov: {n:"猶太區", l:"Pinkasova synagoga", c:"Praha", q:"Pinkasova synagoga, Široká 3, 110 00 Praha 1, Czechia", ll:[50.0889, 14.4176]},
+  klementinum: {n:"克萊門特學院", l:"Klementinum", c:"Praha", q:"Klementinum, Mariánské nám. 5, 110 00 Praha 1, Czechia", ll:[50.0865, 14.4157]},
+  kampa: {n:"康帕島", l:"Kampa Island", c:"Praha", q:"Kampa, 118 00 Praha 1, Czechia", ll:[50.0847, 14.4078]},
+  strahov: {n:"斯特拉霍夫修道院", l:"Strahovský klášter", c:"Praha", q:"Strahovský klášter, Strahovské nádvoří 1/132, 118 00 Praha 1, Czechia", ll:[50.0861, 14.3893]},
+  oldpalace: {n:"舊皇宮", l:"Starý královský palác", c:"Praha", q:"Starý královský palác, III. nádvoří, 119 00 Praha 1, Czechia", ll:[50.0905, 14.4017]},
+  lennonwall: {n:"藍儂牆", l:"Lennonova zeď", c:"Praha", q:"Lennonova zeď, Velkopřevorské nám., 118 00 Praha 1, Czechia", ll:[50.0862, 14.4067]},
   naplavka: {n:"Náplavka 河岸市集", l:"Náplavka", c:"Praha", q:"Náplavka, Rašínovo nábřeží, 128 00 Praha 2", ll:[50.0709, 14.4142]},
   wenceslas: {n:"瓦茨拉夫廣場", l:"Václavské náměstí", c:"Praha", q:"Pomník svatého Václava, Václavské náměstí, 110 00 Praha 1", ll:[50.0813, 14.4280]},
   natmuseum: {n:"國家博物館", l:"Národní muzeum", c:"Praha", q:"Národní muzeum, Václavské náměstí 68, 110 00 Praha 1", ll:[50.0790, 14.4307]},
@@ -1531,12 +1531,10 @@ function initDayMaps(){
 
 // ---- Google Maps links ----
 function gPlace(k){
-  const p = PLACES[k];
-  const q = encodeURIComponent(p.l + (p.c && p.c !== p.l ? ", " + p.c : ""));
-  return "https://www.google.com/maps/search/?api=1&query=" + q;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(gq(k));
 }
 function gRoute(keys, mode){
-  const enc = k => encodeURIComponent(PLACES[k].l + (PLACES[k].c && PLACES[k].c !== PLACES[k].l ? ", " + PLACES[k].c : ""));
+  const enc = k => encodeURIComponent(gq(k));
   let url = "https://www.google.com/maps/dir/?api=1"
           + "&origin=" + enc(keys[0])
           + "&destination=" + enc(keys[keys.length-1]);
